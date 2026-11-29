@@ -38,7 +38,13 @@ struct ContentView: View {
 
                 HStack(spacing: 6) {
                     TextField("问点什么…", text: $viewModel.draft, axis: .vertical)
-                        .textFieldStyle(.roundedBorder)
+                        .textFieldStyle(.plain)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 5)
+                        .background(
+                            RoundedRectangle(cornerRadius: 8)
+                                .fill(Color.secondary.opacity(0.16))
+                        )
 
                     Button(action: viewModel.sendDraft) {
                         Image(systemName: "arrow.up.circle.fill")
@@ -109,4 +115,3 @@ private struct MessageBubble: View {
         }
     }
 }
-
