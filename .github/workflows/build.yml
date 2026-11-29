@@ -23,7 +23,7 @@ jobs:
         run: |
           xcodebuild \
             -project DeepSeekWatch.xcodeproj \
-            -target "DeepSeekWatch Watch App" \
+            -scheme "DeepSeekWatch Watch App" \
             -sdk watchos \
             -configuration Release \
             -derivedDataPath build-watch \
@@ -35,7 +35,7 @@ jobs:
         run: |
           xcodebuild \
             -project DeepSeekWatch.xcodeproj \
-            -target AutoWrite \
+            -scheme AutoWrite \
             -sdk iphoneos \
             -configuration Release \
             -derivedDataPath build-ios \
