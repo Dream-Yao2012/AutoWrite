@@ -55,10 +55,7 @@ jobs:
           rm -rf Payload
           mkdir -p "Payload/DeepSeekWatch.app/Watch"
           cp -R "$IOS_APP/." "Payload/DeepSeekWatch.app/"
-          cp -R "$WATCH_APP" "Payload/DeepSeekWatch.app/"
-
           # The WatchKit app belongs in the iOS app's Watch directory.
-          rm -rf "Payload/DeepSeekWatch.app/Watch"
           mkdir -p "Payload/DeepSeekWatch.app/Watch"
           cp -R "$WATCH_APP" "Payload/DeepSeekWatch.app/Watch/"
 
