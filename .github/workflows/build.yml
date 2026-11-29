@@ -46,7 +46,7 @@ jobs:
       - name: Embed Watch App and Package IPA
         run: |
           IOS_APP=$(find build-ios -path "*/Release-iphoneos/DeepSeekWatch.app" -type d | head -n 1)
-          WATCH_APP=$(find build-watch -path "*/Release-watchos/DeepSeekWatch Watch App.app" -type d | head -n 1)
+          WATCH_APP=$(find build-watch -path "*/Release-watchos/DeepSeekWatchWatchApp.app" -type d | head -n 1)
           test -d "$IOS_APP"
           test -d "$WATCH_APP"
 
@@ -55,7 +55,7 @@ jobs:
           cp -R "$IOS_APP/." "Payload/DeepSeekWatch.app/"
           cp -R "$WATCH_APP" "Payload/DeepSeekWatch.app/Watch/"
 
-          test -f "Payload/DeepSeekWatch.app/Watch/DeepSeekWatch Watch App.app/Info.plist"
+          test -f "Payload/DeepSeekWatch.app/Watch/DeepSeekWatchWatchApp.app/Info.plist"
           find "Payload/DeepSeekWatch.app/Watch" -maxdepth 1 -type d -name "*.app" -print
           zip -qry DeepSeekWatch-unsigned.ipa Payload
 
