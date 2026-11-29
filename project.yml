@@ -22,12 +22,39 @@ targets:
       GENERATE_INFOPLIST_FILE: YES
       INFOPLIST_KEY_CFBundleDisplayName: DeepSeekWatch
       INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+    dependencies:
+      - target: DeepSeekWatch Watch App Container
+        embed: true
+        destinationFilters: [iOS]
 
-  DeepSeekWatch Watch App:
-    type: application
+  DeepSeekWatch Watch Extension:
+    type: watchkit2-extension
     platform: watchOS
     sources:
       - path: DeepSeekWatch
+        excludes:
+          - WatchAppShell.swift
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.dreamyao2012.DeepSeekWatch.watchkitapp.watchkitextension
+      PRODUCT_NAME: DeepSeekWatchWatchExtension
+      EXECUTABLE_NAME: DeepSeekWatchWatchExtension
+      TARGETED_DEVICE_FAMILY: "4"
+      ARCHS: arm64
+      VALID_ARCHS: arm64
+      GENERATE_INFOPLIST_FILE: YES
+      INFOPLIST_KEY_WKWatchOnly: YES
+      INFOPLIST_KEY_CFBundleDisplayName: DeepSeekWatch
+      INFOPLIST_KEY_NSExtension:
+        NSExtensionAttributes:
+          WKAppBundleIdentifier: com.dreamyao2012.DeepSeekWatch.watchkitapp
+        NSExtensionPointIdentifier: com.apple.watchkit
+      SKIP_INSTALL: YES
+
+  DeepSeekWatch Watch App:
+    type: application.watchapp2
+    platform: watchOS
+    sources:
+      - path: DeepSeekWatch/WatchAppShell.swift
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.dreamyao2012.DeepSeekWatch.watchkitapp
       PRODUCT_NAME: DeepSeekWatchWatchApp
@@ -36,9 +63,13 @@ targets:
       ARCHS: arm64
       VALID_ARCHS: arm64
       GENERATE_INFOPLIST_FILE: YES
-      INFOPLIST_KEY_CFBundleDisplayName: DeepSeekWatch
-      INFOPLIST_KEY_WKApplication: YES
       INFOPLIST_KEY_WKWatchKitApp: YES
-      INFOPLIST_KEY_WKCompanionAppBundleIdentifier: com.dreamyao2012.DeepSeekWatch
-      INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp: YES
-      SKIP_INSTALL: YES
+      INFOPLIST_KEY_CFBundleDisplayName: DeepSeekWatch
+    dependencies:
+      - target: DeepSeekWatch Watch Extension
+
+  DeepSeekWatch Watch App Container:
+    type: application.watchapp2-container
+    platform: watchOS
+    dependencies:
+      - target: DeepSeekWatch Watch App
