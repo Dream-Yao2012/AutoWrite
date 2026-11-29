@@ -19,7 +19,7 @@ jobs:
       - name: Generate Xcode Project
         run: xcodegen generate
 
-      - name: Build Watch App
+      - name: Build WatchKit App
         run: |
           xcodebuild \
             -project DeepSeekWatch.xcodeproj \
@@ -43,20 +43,28 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             build
 
-      - name: Embed Watch App and Package IPA
+      - name: Embed WatchKit App and Package IPA
         run: |
           IOS_APP=$(find build-ios -path "*/Release-iphoneos/DeepSeekWatch.app" -type d | head -n 1)
           WATCH_APP=$(find build-watch -path "*/Release-watchos/DeepSeekWatchWatchApp.app" -type d | head -n 1)
           test -d "$IOS_APP"
           test -d "$WATCH_APP"
+          test -d "$WATCH_APP/PlugIns"
+          test -n "$(find "$WATCH_APP/PlugIns" -name "*.appex" -type d -print -quit)"
 
           rm -rf Payload
           mkdir -p "Payload/DeepSeekWatch.app/Watch"
           cp -R "$IOS_APP/." "Payload/DeepSeekWatch.app/"
+          cp -R "$WATCH_APP" "Payload/DeepSeekWatch.app/"
+
+          # The WatchKit app belongs in the iOS app's Watch directory.
+          rm -rf "Payload/DeepSeekWatch.app/Watch"
+          mkdir -p "Payload/DeepSeekWatch.app/Watch"
           cp -R "$WATCH_APP" "Payload/DeepSeekWatch.app/Watch/"
 
           test -f "Payload/DeepSeekWatch.app/Watch/DeepSeekWatchWatchApp.app/Info.plist"
-          find "Payload/DeepSeekWatch.app/Watch" -maxdepth 1 -type d -name "*.app" -print
+          test -n "$(find "Payload/DeepSeekWatch.app/Watch/DeepSeekWatchWatchApp.app/PlugIns" -name "*.appex" -type d -print -quit)"
+          find "Payload/DeepSeekWatch.app/Watch" -maxdepth 2 -type d \( -name "*.app" -o -name "*.appex" \) -print
           zip -qry DeepSeekWatch-unsigned.ipa Payload
 
       - name: Upload IPA
