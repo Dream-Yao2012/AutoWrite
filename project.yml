@@ -28,7 +28,7 @@ targets:
         destinationFilters: [iOS]
 
   DeepSeekWatch Watch App:
-    type: application
+    type: application.watchapp2
     platform: watchOS
     sources:
       - path: DeepSeekWatch
