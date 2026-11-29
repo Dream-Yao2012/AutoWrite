@@ -64,8 +64,12 @@ targets:
     dependencies:
       - target: DeepSeekWatch Watch Extension
 
-  DeepSeekWatch Watch App Container:
-    type: application.watchapp2-container
-    platform: watchOS
-    dependencies:
-      - target: DeepSeekWatch Watch App
+schemes:
+  AutoWrite:
+    build:
+      targets:
+        AutoWrite: all
+  DeepSeekWatch Watch App:
+    build:
+      targets:
+        DeepSeekWatch Watch App: all
