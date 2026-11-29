@@ -1,4 +1,4 @@
-name: AutoWrite
+name: AutoWrite DeepSeekWatch IPA
 
 on:
   workflow_dispatch:
@@ -12,17 +12,15 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install XcodeGen
-        run: |
-          brew install xcodegen
+        run: brew install xcodegen
 
       - name: Generate Xcode Project
-        run: |
-          xcodegen generate
+        run: xcodegen generate
 
       - name: Build
         run: |
           xcodebuild \
-            -project AutoWrite.xcodeproj \
+            -project DeepSeekWatch.xcodeproj \
             -scheme AutoWrite \
             -sdk iphoneos \
             -configuration Release \
@@ -31,31 +29,23 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             build
 
-      - name: Find App
+      - name: Verify embedded Watch App
         run: |
-          echo "正在查找生成的 App..."
-          find build -name "*.app" -type d
+          APP_PATH=$(find build -path "*/Release-iphoneos/DeepSeekWatch.app" -type d | head -n 1)
+          test -d "$APP_PATH"
+          find "$APP_PATH" -maxdepth 3 -type d -name "*.app" -print
+          test -n "$(find "$APP_PATH" -path "*/Watch/*.app" -type d -print -quit)"
 
-      - name: Package IPA
+      - name: Package IPA like AutoWrite
         run: |
+          APP_PATH=$(find build -path "*/Release-iphoneos/DeepSeekWatch.app" -type d | head -n 1)
           mkdir -p Payload
-
-          APP_PATH=$(find build -name "*.app" -type d | head -n 1)
-
-          if [ -z "$APP_PATH" ]; then
-            echo "❌ 没有找到 .app 文件"
-            find build -maxdepth 8 -type d
-            exit 1
-          fi
-
-          echo "✅ 找到 App：$APP_PATH"
-
           cp -R "$APP_PATH" Payload/
-
-          zip -r AutoWrite-unsigned.ipa Payload
+          zip -qry DeepSeekWatch-unsigned.ipa Payload
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
-          name: AutoWrite-IPA
-          path: AutoWrite-unsigned.ipa
+          name: DeepSeekWatch-IPA
+          path: DeepSeekWatch-unsigned.ipa
+
