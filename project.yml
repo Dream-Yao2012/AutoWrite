@@ -32,6 +32,8 @@ targets:
       PRODUCT_BUNDLE_IDENTIFIER: com.dreamyao2012.DeepSeekWatch.watchkitapp
       PRODUCT_NAME: DeepSeekWatch Watch App
       TARGETED_DEVICE_FAMILY: "4"
+      ARCHS: arm64
+      VALID_ARCHS: arm64
       GENERATE_INFOPLIST_FILE: YES
       INFOPLIST_KEY_WKApplication: YES
       INFOPLIST_KEY_WKWatchKitApp: YES
