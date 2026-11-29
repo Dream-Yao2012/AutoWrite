@@ -49,8 +49,6 @@ targets:
   DeepSeekWatch Watch App:
     type: application.watchapp2
     platform: watchOS
-    sources:
-      - path: DeepSeekWatch/WatchAppShell.swift
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.dreamyao2012.DeepSeekWatch.watchkitapp
       PRODUCT_NAME: DeepSeekWatchWatchApp
